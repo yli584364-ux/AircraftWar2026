@@ -1,0 +1,21 @@
+<resources>
+    <color name="backdrop">#111A23</color>
+    <color name="panel">#1C2A36</color>
+    <color name="ink">#F4F5F8</color>
+    <color name="muted">#B8C6D4</color>
+    <color name="accent">#FFC470</color>
+    <color name="teal">#7FE2D6</color>
+    <color name="rank_highlight">#393027</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/backdrop</item>
+        <item name="android:statusBarColor">@color/backdrop</item>
+        <item name="android:navigationBarColor">@color/backdrop</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

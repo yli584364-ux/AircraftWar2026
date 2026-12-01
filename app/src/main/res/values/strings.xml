@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">飞机大战</string>
+    <string name="choose_difficulty">难度</string>
+    <string name="sound">音乐与音效</string>
+    <string name="start_game">开始游戏</string>
+    <string name="open_scores">排行榜</string>
+    <string name="back_to_menu">返回</string>
+    <string name="pause_game">暂停</string>
+    <string name="paused">游戏暂停</string>
+    <string name="resume_game">继续游戏</string>
+    <string name="leave_game">返回菜单</string>
+    <string name="final_score">游戏结束\n本局分数 %1$d</string>
+    <string name="player_name_hint">玩家昵称</string>
+    <string name="player_name_required">请输入昵称</string>
+    <string name="save_score_title">保存本局成绩 · %1$d 分</string>
+    <string name="save_score">保存</string>
+    <string name="skip_score">跳过</string>
+    <string name="delete_record">删除</string>
+    <string name="delete_named">删除 %1$s 的成绩</string>
+    <string name="delete_confirm">删除「%1$s」的这条成绩？</string>
+    <string name="loading_scores">正在加载成绩</string>
+    <string name="no_scores">当前难度暂无成绩</string>
+    <string name="database_error">无法访问成绩，请重试</string>
+    <string name="rank_header">排名</string>
+    <string name="name_header">玩家</string>
+    <string name="score_header">分数</string>
+    <string-array name="difficulties">
+        <item>简单</item><item>普通</item><item>困难</item>
+    </string-array>
+</resources>
