@@ -3,6 +3,7 @@
     <application android:allowBackup="false"
         android:icon="@drawable/hero"
         android:label="@string/app_name"
+        android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name="edu.hitsz.application.ScoreBoardActivity" android:exported="false" />
         <activity android:name="edu.hitsz.application.GameActivity" android:exported="false"

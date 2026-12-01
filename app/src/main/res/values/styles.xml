@@ -6,7 +6,7 @@
     <color name="accent">#FFC470</color>
     <color name="teal">#7FE2D6</color>
     <color name="rank_highlight">#393027</color>
-    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+    <style name="AppBaseTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:windowBackground">@color/backdrop</item>
@@ -16,6 +16,6 @@
         <item name="android:textColorSecondary">@color/muted</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
     </style>
+    <style name="AppTheme" parent="AppBaseTheme" />
 </resources>

@@ -10,12 +10,14 @@ import android.widget.TextView;
 import edu.hitsz.aircraftwar.R;
 import edu.hitsz.record.ScoreRecord;
 
+import java.text.NumberFormat;
 import java.util.List;
 import java.util.function.Consumer;
 
 final class ScoreAdapter extends BaseAdapter {
     private final LayoutInflater inflater;
     private final Consumer<ScoreRecord> delete;
+    private final NumberFormat numbers = NumberFormat.getIntegerInstance();
     private List<ScoreRecord> records = List.of();
 
     ScoreAdapter(LayoutInflater inflater, Consumer<ScoreRecord> delete) {
@@ -48,10 +50,10 @@ final class ScoreAdapter extends BaseAdapter {
         }
         ScoreRecord record = getItem(position);
         row.setBackgroundResource(position == 0 ? R.color.rank_highlight : R.color.panel);
-        views.rank.setText(Integer.toString(position + 1));
+        views.rank.setText(numbers.format(position + 1));
         views.name.setText(record.getPlayerName());
         views.time.setText(record.getFormattedTime());
-        views.score.setText(Integer.toString(record.getScore()));
+        views.score.setText(numbers.format(record.getScore()));
         views.delete.setContentDescription(row.getResources().getString(R.string.delete_named,
                 record.getPlayerName()));
         views.delete.setOnClickListener(view -> delete.accept(record));
