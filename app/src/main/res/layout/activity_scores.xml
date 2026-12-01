@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="@string/open_scores" android:textSize="30sp"
+            android:textStyle="bold" android:accessibilityHeading="true" />
+        <Button android:id="@+id/back_to_menu" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/back_to_menu" />
+    </LinearLayout>
+    <Spinner android:id="@+id/difficulty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:entries="@array/difficulties" android:spinnerMode="dropdown"
+        android:contentDescription="@string/choose_difficulty" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingVertical="8dp" android:paddingHorizontal="8dp">
+        <TextView android:layout_width="44dp" android:layout_height="wrap_content"
+            android:text="@string/rank_header" android:textColor="@color/muted" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/name_header" android:textColor="@color/muted" />
+        <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:gravity="end"
+            android:text="@string/score_header" android:textColor="@color/muted" />
+        <Space android:layout_width="60dp" android:layout_height="1dp" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ListView android:id="@+id/scores" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:divider="@color/backdrop" android:dividerHeight="4dp" />
+        <TextView android:id="@+id/score_status" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:text="@string/loading_scores" android:textColor="@color/muted" />
+    </FrameLayout>
+</LinearLayout>

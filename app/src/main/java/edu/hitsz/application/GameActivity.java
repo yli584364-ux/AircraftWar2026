@@ -156,8 +156,13 @@ public final class GameActivity extends Activity implements BaseGame.Listener {
     private void showResult(int score) {
         finalScore = score;
         overlayTitle.setText(getString(R.string.final_score, score));
-        primaryAction.setText(R.string.leave_game);
-        primaryAction.setOnClickListener(view -> finish());
+        primaryAction.setText(R.string.open_scores);
+        primaryAction.setOnClickListener(view -> {
+            startActivity(new Intent(this, ScoreBoardActivity.class)
+                    .putExtra(MainActivity.EXTRA_DIFFICULTY, difficulty.name())
+                    .putExtra(ScoreBoardActivity.EXTRA_SCORE, finalScore));
+            finish();
+        });
         pauseButton.setEnabled(false);
         overlay.setVisibility(View.VISIBLE);
         updatePlayback();
