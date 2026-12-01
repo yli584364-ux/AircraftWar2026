@@ -1,29 +1,43 @@
 package edu.hitsz.application;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.Toast;
+import android.widget.Spinner;
+import android.widget.Switch;
 
-public final class MainActivity extends Activity implements BaseGame.Listener {
-    private BaseGame game;
+import edu.hitsz.aircraftwar.R;
+
+public final class MainActivity extends Activity {
+    static final String EXTRA_DIFFICULTY = "difficulty";
+    static final String EXTRA_SOUND = "sound";
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        game = new BaseGame(this, Difficulty.NORMAL, this);
-        setContentView(game);
+        setContentView(R.layout.activity_main);
+        SharedPreferences preferences = getSharedPreferences("preferences", MODE_PRIVATE);
+        Spinner modes = findViewById(R.id.difficulty);
+        modes.setSelection(Difficulty.fromName(preferences.getString(EXTRA_DIFFICULTY, null)).ordinal());
+        Switch sound = findViewById(R.id.sound);
+        sound.setChecked(preferences.getBoolean(EXTRA_SOUND, true));
+        sound.setOnCheckedChangeListener((view, enabled) ->
+                preferences.edit().putBoolean(EXTRA_SOUND, enabled).apply());
+
+        findViewById(R.id.start_game).setOnClickListener(view -> {
+            Difficulty difficulty = Difficulty.values()[modes.getSelectedItemPosition()];
+            startActivity(new Intent(this, GameActivity.class)
+                    .putExtra(EXTRA_DIFFICULTY, difficulty.name())
+                    .putExtra(EXTRA_SOUND, sound.isChecked()));
+        });
     }
 
-    @Override protected void onResume() {
-        super.onResume();
-        game.setActive(true);
-    }
-    @Override protected void onPause() {
-        game.setActive(false);
+    @Override
+    protected void onPause() {
+        Spinner modes = findViewById(R.id.difficulty);
+        getSharedPreferences("preferences", MODE_PRIVATE).edit().putString(EXTRA_DIFFICULTY,
+                Difficulty.values()[modes.getSelectedItemPosition()].name()).apply();
         super.onPause();
-    }
-    @Override public void play(GameEngine.Effect effect) {}
-    @Override public void gameOver(int score) {
-        runOnUiThread(() -> Toast.makeText(this, "游戏结束 · " + score, Toast.LENGTH_LONG).show());
     }
 }
