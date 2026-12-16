@@ -54,6 +54,7 @@ public final class ScoreBoardActivity extends Activity {
         modes.setSelection(state == null ? played.ordinal() : state.getInt("mode", played.ordinal()));
         findViewById(R.id.server).setOnClickListener(view -> editServer());
         findViewById(R.id.reload).setOnClickListener(view -> refresh());
+        findViewById(R.id.summary).setOnClickListener(view -> showStatistics());
         AdapterView.OnItemSelectedListener selection = new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -156,6 +157,29 @@ public final class ScoreBoardActivity extends Activity {
                 })).show();
     }
 
+    private void showStatistics() {
+        io.execute(() -> {
+            try {
+                java.util.ArrayList<String> lines = new java.util.ArrayList<>();
+                for (Difficulty level : Difficulty.values()) {
+                    java.util.IntSummaryStatistics summary = dao.getAllRecords(level).stream()
+                            .mapToInt(ScoreRecord::getScore).summaryStatistics();
+                    lines.add(summary.getCount() == 0 ? getString(R.string.stats_empty, level.displayName)
+                            : getString(R.string.stats_line, level.displayName, summary.getCount(),
+                                    summary.getMax(), summary.getAverage()));
+                }
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    new AlertDialog.Builder(this).setTitle(R.string.local_stats)
+                            .setMessage(String.join("\n\n", lines))
+                            .setPositiveButton(android.R.string.ok, null).show();
+                });
+            } catch (RuntimeException error) {
+                runOnUiThread(() -> Toast.makeText(this, R.string.database_error, Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
+
     private void editServer() {
         EditText address = new EditText(this);
         address.setSingleLine();
@@ -195,6 +219,7 @@ public final class ScoreBoardActivity extends Activity {
     private void refresh() {
         int version = ++queryVersion;
         int board = source.getSelectedItemPosition();
+        findViewById(R.id.summary).setVisibility(board == 0 ? View.VISIBLE : View.GONE);
         String host = Network.host(this);
         findViewById(R.id.score_actions).setVisibility(board == 0 ? View.VISIBLE : View.GONE);
         Difficulty difficulty = Difficulty.values()[modes.getSelectedItemPosition()];

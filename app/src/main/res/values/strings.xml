@@ -1,4 +1,7 @@
 <resources>
+    <string name="local_stats">本机战绩统计</string>
+    <string name="stats_line">%1$s · %2$d 局\n最高分 %3$d   平均分 %4$.1f</string>
+    <string name="stats_empty">%1$s · 尚无已保存的成绩</string>
     <string-array name="sources">
         <item>本机</item>
         <item>在线 · 单机</item>

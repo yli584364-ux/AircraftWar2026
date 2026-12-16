@@ -38,4 +38,8 @@
         <TextView android:id="@+id/score_status" android:layout_width="match_parent" android:layout_height="match_parent"
             android:gravity="center" android:text="@string/loading_scores" android:textColor="@color/muted" />
     </FrameLayout>
+    <Button android:id="@+id/summary" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="52dp"
+        android:backgroundTint="@color/teal" android:textColor="@color/backdrop"
+        android:text="@string/local_stats" />
 </LinearLayout>

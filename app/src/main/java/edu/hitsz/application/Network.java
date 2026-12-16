@@ -56,7 +56,12 @@ final class Network {
         }
 
         void ready() { ready = true; }
-        void report(int score, int hp) { progress = new Progress(score, Math.max(0, hp)); }
+        void report(int score, int hp) {
+            Progress last = progress;
+            if (score != last.score() || hp != last.hp()) {
+                progress = new Progress(score, Math.max(0, hp));
+            }
+        }
 
         @Override
         public void run() {
