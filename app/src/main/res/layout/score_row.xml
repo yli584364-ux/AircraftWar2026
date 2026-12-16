@@ -15,6 +15,10 @@
     <TextView android:id="@+id/record_score" android:layout_width="60dp"
         android:layout_height="wrap_content" android:gravity="end"
         android:textColor="@color/teal" android:textStyle="bold" />
+    <Button android:id="@+id/upload_record" style="?android:attr/borderlessButtonStyle"
+        android:layout_width="60dp" android:layout_height="wrap_content" android:minWidth="0dp"
+        android:textColor="@color/teal" android:textSize="13sp" android:minHeight="48dp"
+        android:paddingHorizontal="2dp" android:text="@string/upload" />
     <Button android:id="@+id/delete_record" style="?android:attr/borderlessButtonStyle"
         android:layout_width="60dp" android:layout_height="wrap_content"
         android:minWidth="0dp" android:minHeight="48dp" android:paddingHorizontal="4dp"

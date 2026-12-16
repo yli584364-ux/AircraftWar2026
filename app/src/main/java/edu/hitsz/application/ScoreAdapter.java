@@ -17,12 +17,14 @@ import java.util.function.Consumer;
 final class ScoreAdapter extends BaseAdapter {
     private final LayoutInflater inflater;
     private final Consumer<ScoreRecord> delete;
+    private final Consumer<ScoreRecord> upload;
     private final NumberFormat numbers = NumberFormat.getIntegerInstance();
     private List<ScoreRecord> records = List.of();
 
-    ScoreAdapter(LayoutInflater inflater, Consumer<ScoreRecord> delete) {
+    ScoreAdapter(LayoutInflater inflater, Consumer<ScoreRecord> delete, Consumer<ScoreRecord> upload) {
         this.inflater = inflater;
         this.delete = delete;
+        this.upload = upload;
     }
 
     void replace(List<ScoreRecord> records) {
@@ -43,7 +45,8 @@ final class ScoreAdapter extends BaseAdapter {
             row = inflater.inflate(R.layout.score_row, parent, false);
             views = new RowViews(row.findViewById(R.id.rank_number),
                     row.findViewById(R.id.player_name), row.findViewById(R.id.record_time),
-                    row.findViewById(R.id.record_score), row.findViewById(R.id.delete_record));
+                    row.findViewById(R.id.record_score), row.findViewById(R.id.delete_record),
+                    row.findViewById(R.id.upload_record));
             row.setTag(views);
         } else {
             views = (RowViews) row.getTag();
@@ -54,11 +57,18 @@ final class ScoreAdapter extends BaseAdapter {
         views.name.setText(record.getPlayerName());
         views.time.setText(record.getFormattedTime());
         views.score.setText(numbers.format(record.getScore()));
+        boolean local = !record.getUploadKey().isEmpty();
+        views.delete.setVisibility(local ? View.VISIBLE : View.GONE);
+        views.upload.setVisibility(local ? View.VISIBLE : View.GONE);
+        boolean uploaded = record.getUploadedTo().equals(Network.host(parent.getContext()));
+        views.upload.setText(uploaded ? R.string.sync_ok : R.string.upload);
+        views.upload.setOnClickListener(view -> upload.accept(record));
         views.delete.setContentDescription(row.getResources().getString(R.string.delete_named,
                 record.getPlayerName()));
         views.delete.setOnClickListener(view -> delete.accept(record));
         return row;
     }
 
-    private record RowViews(TextView rank, TextView name, TextView time, TextView score, Button delete) {}
+    private record RowViews(TextView rank, TextView name, TextView time, TextView score,
+                            Button delete, Button upload) {}
 }

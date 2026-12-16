@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import edu.hitsz.aircraftwar.R;
 import edu.hitsz.dao.RecordDao;
@@ -27,6 +28,7 @@ public final class ScoreBoardActivity extends Activity {
     private RecordDao dao;
     private ScoreAdapter adapter;
     private Spinner modes;
+    private Spinner source;
     private TextView status;
     private boolean drawSaveDialog;
     private boolean saving;
@@ -40,7 +42,8 @@ public final class ScoreBoardActivity extends Activity {
         dao = new SQLiteRecordDao(this);
         status = findViewById(R.id.score_status);
         modes = findViewById(R.id.difficulty);
-        adapter = new ScoreAdapter(getLayoutInflater(), this::confirmDelete);
+        source = findViewById(R.id.source);
+        adapter = new ScoreAdapter(getLayoutInflater(), this::confirmDelete, this::confirmUpload);
         ListView list = findViewById(R.id.scores);
         list.setItemsCanFocus(true);
         list.setAdapter(adapter);
@@ -49,13 +52,17 @@ public final class ScoreBoardActivity extends Activity {
 
         Difficulty played = Difficulty.fromName(getIntent().getStringExtra(MainActivity.EXTRA_DIFFICULTY));
         modes.setSelection(state == null ? played.ordinal() : state.getInt("mode", played.ordinal()));
-        modes.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        findViewById(R.id.server).setOnClickListener(view -> editServer());
+        findViewById(R.id.reload).setOnClickListener(view -> refresh());
+        AdapterView.OnItemSelectedListener selection = new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 refresh();
             }
             @Override public void onNothingSelected(AdapterView<?> parent) {}
-        });
+        };
+        modes.setOnItemSelectedListener(selection);
+        source.setOnItemSelectedListener(selection);
         int score = getIntent().getIntExtra(EXTRA_SCORE, -1);
         drawSaveDialog = state == null ? score >= 0 : state.getBoolean("drawSaveDialog");
         if (drawSaveDialog) {
@@ -149,24 +156,64 @@ public final class ScoreBoardActivity extends Activity {
                 })).show();
     }
 
+    private void editServer() {
+        EditText address = new EditText(this);
+        address.setSingleLine();
+        address.setText(Network.host(this));
+        new AlertDialog.Builder(this).setTitle(R.string.server_hint).setView(address)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    String host = address.getText().toString().trim();
+                    if (!host.isEmpty()) {
+                        Network.settings(this).edit().putString(Network.HOST, host).apply();
+                        refresh();
+                    }
+                }).show();
+    }
+
+    private void confirmUpload(ScoreRecord row) {
+        Difficulty level = Difficulty.values()[modes.getSelectedItemPosition()];
+        String host = Network.host(this);
+        new AlertDialog.Builder(this)
+                .setMessage(getString(R.string.upload_prompt, row.getPlayerName(), row.getScore(), host))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.upload, (dialog, which) -> io.execute(() -> {
+                    try {
+                        CloudScores.upload(host, level, row);
+                        dao.markUploaded(row.getUploadKey(), host);
+                        runOnUiThread(() -> {
+                            if (!isDestroyed()) refresh();
+                        });
+                    } catch (java.io.IOException | RuntimeException error) {
+                        runOnUiThread(() -> {
+                            if (!isDestroyed()) Toast.makeText(this, R.string.offline, Toast.LENGTH_LONG).show();
+                        });
+                    }
+                })).show();
+    }
+
     private void refresh() {
         int version = ++queryVersion;
+        int board = source.getSelectedItemPosition();
+        String host = Network.host(this);
+        findViewById(R.id.score_actions).setVisibility(board == 0 ? View.VISIBLE : View.GONE);
         Difficulty difficulty = Difficulty.values()[modes.getSelectedItemPosition()];
         status.setText(R.string.loading_scores);
         adapter.replace(List.of());
         io.execute(() -> {
             try {
-                List<ScoreRecord> rows = dao.getAllRecords(difficulty);
+                List<ScoreRecord> rows = board == 0 ? dao.getAllRecords(difficulty)
+                        : CloudScores.read(host, difficulty, board == 2);
                 runOnUiThread(() -> {
                     if (!isDestroyed() && version == queryVersion) {
                         status.setText(R.string.no_scores);
                         adapter.replace(rows);
                     }
                 });
-            } catch (RuntimeException error) {
+            } catch (java.io.IOException | RuntimeException error) {
                 runOnUiThread(() -> {
                     if (!isDestroyed() && version == queryVersion) {
-                        status.setText(R.string.database_error);
+                        status.setText(board == 0 ? R.string.database_error : R.string.offline);
                     }
                 });
             }

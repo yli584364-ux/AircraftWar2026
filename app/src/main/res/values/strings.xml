@@ -1,4 +1,16 @@
 <resources>
+    <string-array name="sources">
+        <item>本机</item>
+        <item>在线 · 单机</item>
+        <item>在线 · 对战</item>
+    </string-array>
+    <string name="board_source">榜单类型</string>
+    <string name="upload">上传</string>
+    <string name="sync_ok">已上传</string>
+    <string name="upload_prompt">将「%1$s」的 %2$d 分上传到 %3$s 的单机榜？</string>
+    <string name="offline">连接失败，请检查服务器地址后重试</string>
+    <string name="server">服务器</string>
+    <string name="reload">刷新</string>
     <string name="duel">双人对战</string>
     <string name="rules">双方准备后开局，限时 120 秒。双方阵亡或时间到时，得分高者获胜。中途退出按弃权处理。</string>
     <string name="server_hint">服务器地址（端口 8888）</string>
