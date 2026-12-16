@@ -31,6 +31,12 @@ public final class MainActivity extends Activity {
                     .putExtra(EXTRA_DIFFICULTY, difficulty.name())
                     .putExtra(EXTRA_SOUND, sound.isChecked()));
         });
+        findViewById(R.id.open_duel).setOnClickListener(view -> {
+            Difficulty difficulty = Difficulty.values()[modes.getSelectedItemPosition()];
+            startActivity(new Intent(this, LobbyActivity.class)
+                    .putExtra(EXTRA_DIFFICULTY, difficulty.name())
+                    .putExtra(EXTRA_SOUND, sound.isChecked()));
+        });
         findViewById(R.id.open_scores).setOnClickListener(view -> {
             Difficulty difficulty = Difficulty.values()[modes.getSelectedItemPosition()];
             startActivity(new Intent(this, ScoreBoardActivity.class)

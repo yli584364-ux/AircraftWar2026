@@ -1,0 +1,33 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="24dp" android:orientation="vertical" android:gravity="center_vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/duel" android:textColor="@color/ink" android:textStyle="bold"
+            android:textSize="30sp" android:accessibilityHeading="true" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/rules" android:textColor="@color/muted" android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp" android:lineSpacingExtra="4dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:labelFor="@+id/host" android:text="@string/server_hint" android:textColor="@color/teal" />
+        <EditText android:id="@id/host" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="50dp" android:inputType="textUri" android:maxLength="128" android:singleLine="true" />
+        <EditText android:id="@+id/nickname" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="50dp" android:hint="@string/player_name_hint"
+            android:maxLength="12" android:inputType="textPersonName" android:singleLine="true" />
+        <Button android:id="@+id/create_room" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="54dp" android:layout_marginTop="12dp"
+            android:backgroundTint="@color/accent" android:textColor="@color/backdrop" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <EditText android:id="@+id/join_code" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:minHeight="50dp" android:hint="@string/code_hint"
+                android:inputType="number" android:maxLength="4" />
+            <Button android:id="@+id/join_room" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:minHeight="50dp" android:text="@string/join_room" />
+        </LinearLayout>
+        <Button android:id="@+id/back_to_menu" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/leave_game" />
+    </LinearLayout>
+</ScrollView>

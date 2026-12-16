@@ -1,4 +1,19 @@
 <resources>
+    <string name="duel">双人对战</string>
+    <string name="rules">双方准备后开局，限时 120 秒。双方阵亡或时间到时，得分高者获胜。中途退出按弃权处理。</string>
+    <string name="server_hint">服务器地址（端口 8888）</string>
+    <string name="create_room">创建房间 · %1$s</string>
+    <string name="join_room">加入房间</string>
+    <string name="code_hint">四位房间号</string>
+    <string name="exit_match">退出</string>
+    <string name="ready">准备</string>
+    <string name="waiting">已准备</string>
+    <string name="connecting">正在连接</string>
+    <string name="duel_hud">%1$s  ·  %2$d 分  ·  %3$s\n剩余 %4$d 秒</string>
+    <string name="room_title">房间 %1$s  ·  %2$s\n\n%3$s</string>
+    <string name="duel_end">%1$s\n\n我方  %2$d 分\n%3$s  %4$d 分</string>
+    <string name="duel_out">已阵亡\n等待对手结束</string>
+    <string name="leave_prompt">退出当前对战？</string>
     <string name="app_name">飞机大战</string>
     <string name="choose_difficulty">难度</string>
     <string name="sound">音乐与音效</string>

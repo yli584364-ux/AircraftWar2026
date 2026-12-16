@@ -18,6 +18,7 @@ import java.util.Random;
 final class BaseGame extends SurfaceView implements SurfaceHolder.Callback, Runnable {
     interface Listener extends GameEngine.Events {
         void gameOver(int score);
+        void progress(int score, int hp);
     }
 
     private static final long FRAME_MS = 40;
@@ -126,6 +127,7 @@ final class BaseGame extends SurfaceView implements SurfaceHolder.Callback, Runn
                 engine.moveHero(target.x, target.y);
             }
             engine.tick();
+            listener.progress(engine.getScore(), engine.hero.getHp());
             backgroundOffset = (backgroundOffset + 1) % Playfield.HEIGHT;
             drawFrame();
             if (!engine.isAlive()) {
